@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E-book gratuito | MTX Capital — Os 7 critérios para investir em ativos reais</title>
+<meta name="description" content="E-book gratuito da MTX Capital: os 7 critérios usados por investidores sofisticados para investir em ativos reais com segurança, rigor e tecnologia." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5100;
+    --orange-2: #FF8A3D;
+    --black: #111111;
+    --offwhite: #F5F3EE;
+  }
+  html, body { font-family: 'Inter', sans-serif; color: var(--black); background: var(--offwhite); }
+  h1, h2, h3, h4 { font-family: 'DM Sans', sans-serif; letter-spacing: -0.02em; }
+  .text-orange { color: var(--orange); }
+  .bg-orange { background: var(--orange); }
+  .bg-black-mtx { background: var(--black); }
+  .bg-off { background: var(--offwhite); }
+  .border-black-mtx { border-color: var(--black); }
+  .cta {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-2) 100%);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 32px -10px rgba(255,81,0,.5); }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+  .hero-h1 { font-size: clamp(40px, 6vw, 80px); line-height: 1; }
+  .section-h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; }
+  .num-big { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; }
+  .chapter-num { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 14px; color: var(--orange); }
+  .chapter-card { transition: background .2s ease, transform .2s ease; }
+  .chapter-card:hover { background: #ECEAE3; transform: translateY(-2px); }
+  .modal-bg { background: rgba(17,17,17,.78); backdrop-filter: blur(6px); }
+
+  /* Book mockup */
+  .book-stage { perspective: 1800px; }
+  .book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    transform-style: preserve-3d;
+    transform: rotateY(-22deg) rotateX(6deg);
+    animation: bookFloat 6s ease-in-out infinite;
+    transition: transform .6s ease;
+  }
+  .book:hover { transform: rotateY(-12deg) rotateX(3deg) scale(1.02); }
+  .book-cover {
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    border-radius: 4px 14px 14px 4px;
+    padding: 2.5rem 2rem 2.5rem 3rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow:
+      -2px 0 0 rgba(255,255,255,.04) inset,
+      30px 40px 80px -20px rgba(0,0,0,.55),
+      0 0 0 1px rgba(255,255,255,.04);
+    overflow: hidden;
+  }
+  .book-eyebrow {
+    position: absolute;
+    top: 2.25rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .book-cover::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 14px;
+    background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,0) 80%);
+    border-right: 1px solid rgba(255,255,255,.06);
+  }
+  .book-cover::after {
+    content: "";
+    position: absolute;
+    right: -2px; top: 0; bottom: 0;
+    width: 18px;
+    transform: translateZ(-1px) translateX(2px) rotateY(90deg);
+    transform-origin: right center;
+    background: repeating-linear-gradient(
+      to bottom,
+      #f5f3ee 0 2px,
+      #d9d6cd 2px 3px
+    );
+    border-radius: 0 2px 2px 0;
+  }
+  .book-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 0%, rgba(255,81,0,.25), transparent 55%);
+    pointer-events: none;
+  }
+  @keyframes bookFloat {
+    0%, 100% { transform: rotateY(-22deg) rotateX(6deg) translateY(0); }
+    50%      { transform: rotateY(-18deg) rotateX(4deg) translateY(-12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .book { animation: none; }
+  }
+
+  /* Highlights */
+  .hl { color: var(--orange); font-weight: 500; }
+  input, textarea {
+    font-family: 'Inter', sans-serif;
+  }
+  .arrow { width: 18px; height: 18px; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- HERO -->
+<section class="bg-off">
+  <div class="max-w-6xl mx-auto px-6 pt-10 pb-24 md:pt-16 md:pb-32">
+    <div class="flex items-center justify-between mb-16 md:mb-24">
+      <div class="font-bold tracking-tight" style="font-family:'DM Sans',sans-serif;">MTX <span class="text-orange">CAPITAL</span></div>
+      <span class="eyebrow text-orange">E-book gratuito</span>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7">
+        <h1 class="hero-h1 font-semibold mb-8">
+          Por que investidores sofisticados escolhem <span class="text-orange">ativos reais</span>
+        </h1>
+        <p class="text-lg md:text-xl text-neutral-700 leading-relaxed mb-10 max-w-xl">
+          Os 7 critérios da MTX Capital para investir em ativos reais com critério técnico e segurança jurídica.
+        </p>
+        <button onclick="openModal()" class="cta text-white font-semibold px-8 py-4 rounded-full text-lg">
+          Baixar grátis
+        </button>
+        <p class="text-sm text-neutral-500 mt-6 max-w-md">
+          Material para investidores qualificados. Seus dados são protegidos conforme a LGPD.
+        </p>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="book-stage">
+          <div class="book">
+            <div class="book-cover">
+              <span class="eyebrow text-orange book-eyebrow">MTX Capital</span>
+              <div>
+                <h3 class="text-3xl font-semibold leading-tight mb-4" style="font-family:'DM Sans',sans-serif;">
+                  Por que investidores sofisticados escolhem <span class="text-orange">ativos reais</span>
+                </h3>
+                <p class="text-sm text-neutral-400">Os 7 critérios da MTX Capital para investir com segurança</p>
+              </div>
+              <div class="book-glow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section class="bg-black-mtx text-white">
+  <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+    <div class="grid md:grid-cols-3 gap-10 md:gap-6">
+      <div>
+        <div class="num-big text-orange mb-3">+12 anos</div>
+        <p class="text-neutral-400">de mercado</p>
+      </div>
+      <div>
+        <div class="num-big text-orange mb-3">+200M</div>
+        <p class="text-neutral-400">de receita gerada</p>
+      </div>
+      <div>
+        <div class="num-big text-orange mb-3">+150 mil</div>
+        <p class="text-neutral-400">clientes e parceiros</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPÍTULOS -->
+<section class="bg-off">
+  <div class="max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">O que você vai aprender</span>
+    <h2 class="section-h2 font-semibold mt-4 mb-6 max-w-3xl">
+      11 capítulos densos, construídos por quem estrutura ativos reais todos os dias
+    </h2>
+    <p class="text-lg text-neutral-700 max-w-2xl mb-14">
+      Um material técnico, direto e sem as simplificações que empobrecem o debate sobre investimentos alternativos.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-3">
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">01</span><p class="text-base">O que são ativos reais?</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">02</span><p class="text-base">Por que estão crescendo?</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">03</span><p class="text-base">As principais categorias de ativos reais</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">04</span><p class="text-base">Como investidores sofisticados pensam</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">05</span><p class="text-base">Os maiores erros de quem começa</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">06</span><p class="text-base">Como analisar um ativo real com rigor</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">07</span><p class="text-base">Método MTX: sete critérios para investir</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">08</span><p class="text-base">Como montar uma carteira equilibrada</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">09</span><p class="text-base">O futuro dos ativos reais no Brasil</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start"><span class="chapter-num pt-1">10</span><p class="text-base">Checklist final do investidor</p></div>
+      <div class="chapter-card bg-white border border-neutral-200 rounded-xl p-5 flex gap-4 items-start md:col-span-2"><span class="chapter-num pt-1">11</span><p class="text-base">Próximos passos</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="bg-black-mtx text-white">
+  <div class="max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">Para quem é</span>
+    <h2 class="section-h2 font-semibold mt-4 mb-6 max-w-3xl">
+      Investidores qualificados que exigem método, lastro e transparência
+    </h2>
+    <p class="text-lg text-neutral-300 max-w-2xl mb-16">
+      Este e-book foi escrito para quem já ultrapassou a curva inicial do mercado financeiro e busca alocações estruturadas, com critérios claros e governança institucional. Não é um material de introdução a investimentos, e sim uma referência prática para quem opera com tese definida.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="border border-neutral-800 rounded-xl p-8 hover:border-orange transition-colors">
+        <svg class="arrow mb-6 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <h3 class="text-xl font-semibold mb-3">Patrimônio elevado</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed">Investidor com carteira diversificada buscando alocação em ativos alternativos e de baixa correlação.</p>
+      </div>
+      <div class="border border-neutral-800 rounded-xl p-8 hover:border-orange transition-colors">
+        <svg class="arrow mb-6 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <h3 class="text-xl font-semibold mb-3">Visão de longo prazo</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed">Quem prioriza lastro, previsibilidade de fluxo e ativos com geração de caixa real ao invés de narrativas especulativas.</p>
+      </div>
+      <div class="border border-neutral-800 rounded-xl p-8 hover:border-orange transition-colors">
+        <svg class="arrow mb-6 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <h3 class="text-xl font-semibold mb-3">Mentalidade analítica</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed">Profissionais e empresários que exigem critérios objetivos de análise antes de qualquer alocação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE A MTX -->
+<section class="bg-off">
+  <div class="max-w-4xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">Quem somos</span>
+    <h2 class="section-h2 font-semibold mt-4 mb-10">Sobre a MTX Capital</h2>
+    <div class="space-y-6 text-lg text-neutral-700 leading-relaxed border-l-2 pl-6" style="border-color: var(--orange);">
+      <p>A MTX Capital atua na estruturação e distribuição de ativos da economia real, conectando investidores a operações com lastro, previsibilidade e governança.</p>
+      <p>Nossa atuação vai além da intermediação: estruturamos operações desde a origem, analisando risco, definindo garantias e organizando a distribuição de forma eficiente.</p>
+      <p>Criamos acesso a ativos que antes estavam restritos, mantendo critérios técnicos, segurança jurídica e alinhamento com o investidor.</p>
+      <p>A próxima etapa é consolidar essa infraestrutura em escala, utilizando tecnologia para ampliar o acesso, reduzir fricções e transformar a forma como o capital se conecta com ativos produtivos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="bg-black-mtx text-white">
+  <div class="max-w-4xl mx-auto px-6 py-24 md:py-32 text-center">
+    <span class="eyebrow text-orange">Última chance</span>
+    <h2 class="section-h2 font-semibold mt-4 mb-6">Baixe agora e leia no seu tempo</h2>
+    <p class="text-lg text-neutral-300 mb-12 max-w-xl mx-auto">
+      Após o preenchimento, o material é enviado diretamente para o seu e-mail em formato PDF.
+    </p>
+    <button onclick="openModal()" class="cta text-white font-semibold px-10 py-4 rounded-full text-lg">
+      Baixar grátis
+    </button>
+    <p class="text-xs text-neutral-500 mt-6">Ao se inscrever, você concorda em receber comunicações da MTX Capital. Cancele quando quiser.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black-mtx text-white border-t border-neutral-900">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+      <div>
+        <div class="font-bold tracking-tight mb-4 text-lg" style="font-family:'DM Sans',sans-serif;">MTX <span class="text-orange">CAPITAL</span></div>
+        <p class="text-neutral-400 text-sm max-w-xs">A nova infraestrutura da economia real.</p>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Institucional</h4>
+        <ul class="space-y-2 text-sm text-neutral-400">
+          <li><a href="#" class="hover:text-orange">Política de Privacidade</a></li>
+          <li><a href="#" class="hover:text-orange">Termos de Uso</a></li>
+          <li><a href="#" class="hover:text-orange">LGPD</a></li>
+          <li><a href="#" class="hover:text-orange">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Aviso legal</h4>
+        <p class="text-xs text-neutral-500 leading-relaxed">Este material é informativo e não constitui oferta, recomendação ou promessa de rentabilidade. Rentabilidade passada não representa garantia de resultados futuros. Investimentos em ativos reais envolvem riscos e são destinados a investidores qualificados.</p>
+      </div>
+    </div>
+    <div class="border-t border-neutral-900 pt-6 flex flex-col md:flex-row justify-between text-xs text-neutral-600 gap-2">
+      <span>© 2026 MTX Capital. Todos os direitos reservados.</span>
+      <span>newsletter@mtxcapital.com.br</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 hidden items-center justify-center modal-bg z-50 p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-8 relative">
+    <button onclick="closeModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-black text-2xl">×</button>
+    <h3 class="text-2xl font-semibold mb-2" style="font-family:'DM Sans',sans-serif;">Receba o e-book</h3>
+    <p class="text-neutral-600 text-sm mb-6">Preencha os dados abaixo. Enviamos o PDF para seu e-mail em instantes.</p>
+    <form onsubmit="event.preventDefault(); submitForm();" class="space-y-4">
+      <input type="text" required placeholder="Nome completo" class="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:border-black" />
+      <input type="email" required placeholder="E-mail" class="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:border-black" />
+      <input type="tel" placeholder="WhatsApp (opcional)" class="w-full border border-neutral-300 rounded-lg px-4 py-3 focus:outline-none focus:border-black" />
+      <button type="submit" class="cta text-white font-semibold w-full py-3 rounded-full">Receber e-book</button>
+      <p class="text-xs text-neutral-500 text-center">Seus dados são tratados conforme a LGPD.</p>
+    </form>
+  </div>
+</div>
+<div id="success" class="fixed inset-0 hidden items-center justify-center modal-bg z-50 p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+    <div class="text-orange text-5xl mb-4">✓</div>
+    <h3 class="text-2xl font-semibold mb-3" style="font-family:'DM Sans',sans-serif;">Pronto!</h3>
+    <p class="text-neutral-600 mb-6">Em instantes você recebe o e-book no seu e-mail.</p>
+    <button onclick="closeSuccess()" class="cta text-white font-semibold px-8 py-3 rounded-full">Fechar</button>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const success = document.getElementById('success');
+  function openModal(){ modal.classList.remove('hidden'); modal.classList.add('flex'); }
+  function closeModal(){ modal.classList.add('hidden'); modal.classList.remove('flex'); }
+  function submitForm(){ closeModal(); success.classList.remove('hidden'); success.classList.add('flex'); }
+  function closeSuccess(){ success.classList.add('hidden'); success.classList.remove('flex'); }
+</script>
+</body>
+</html>
